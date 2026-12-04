@@ -306,3 +306,14 @@
     animation: none;
   }
 }
+
+/* Wide screens: shrink the board to leave room for the dice tray under it. */
+@media (min-width: 981px) {
+  .game-workspace {
+    --board-size: min(calc(100svh - 300px - var(--safe-top) - var(--safe-bottom)), calc(100vw - var(--panel-width) - 76px), 720px);
+  }
+
+  .game-panel {
+    max-height: calc(var(--board-size) + 242px);
+  }
+}

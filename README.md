@@ -2,11 +2,13 @@
 
 Chess where the dice decide. Every turn you roll, and you must move the piece the die names. There is no check and no checkmate: you win by capturing the king.
 
-**Live:** https://dice-chess.vercel.app
+**Live:** https://zach-shirley.github.io/dice-chess/ (GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main`)
 
 **Status:** Playable v1.0 (2026-12-04): full rules with one or two dice, an animated dice tray, a dice-aware bot at three strengths, pass-and-play and offline install.
 
 ![The dice tray under the board: White rolled a knight, and the knights that can move are lit](docs/screenshots/roll.jpg)
+
+<img src="docs/screenshots/phone.jpg" alt="Dice Chess on a phone: the dice tray and Roll button sit right under the board" width="260">
 
 ## How to play
 
@@ -35,7 +37,7 @@ npm test           # rules, perft, bot and Dice Chess tests
 npm run build      # type-check and build to dist/ (with the offline service worker)
 ```
 
-Build for a sub-path: `npx vite build --base=/play/dice-chess/`.
+Build for a sub-path: `npx vite build --base=/play/dice-chess/`. GitHub Pages builds with `BASE_PATH=/dice-chess/`.
 
 ## How it works
 
@@ -48,7 +50,7 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
   - **`applyMove`** spends a die, keeps the same player to move while a die is left, and passes the turn when the dice are used up or can't be played.
 - `src/variant/dice-bot.ts` is the bot's expectimax over rolls, plugged in through `botChoice`. The starter's alpha-beta search assumes every move is chosen, which dice break.
 - `src/variant/ui.tsx` draws the dice tray, the lit pieces and the king warnings.
-- Small starter changes:
+- Small starter changes (plus `scripts/e2e-bot-game.mjs` now rolls):
   - an `actionNotation` hook, so the log shows `[N]` or `[R] skip`;
   - `botChoice` now receives the bot level;
   - a `boardFooter` slot under the board;
@@ -56,7 +58,19 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
 
 ## Verification
 
-PENDING
+- **Automated (`npm test`, 134 tests):**
+  - Dice Chess (`tests/dice.test.ts`, 30 tests):
+    - **Rolling:** every turn starts with a roll and no move. The roll comes from the seed in the state (the same state gives the same roll, so undo can't re-roll). The die is fair (12,000 rolls, each face within 10% of a sixth). New games get a fresh seed, and the log records the roll.
+    - **Moves:** a knight roll offers exactly the four knight moves, a pawn roll all sixteen pawn moves, and promotion offers all four pieces.
+    - **Skips:** bishop, rook, queen and king rolls skip at the start, including through the real roll action with `[R] skip` in the log. A boxed-in side just waits (no stalemate), and a skipped turn loses an en passant chance.
+    - **King capture:** capturing the king wins. An attacked king may stay put, and a king may step onto an attacked square. Castling needs a 6 and is allowed while attacked. 100 quiet moves is a draw.
+    - **Two dice:** one move per die in either order, doubles moving the same piece twice, a dead die lost, both dead skipping the turn (Black's skip advances the move number), and a king capture with the first die ending the game.
+    - **Bot:** it rolls when it must, always takes the king (every level), takes a free queen with the piece it rolled, and walks its king out of reach. Hard beat Easy by at least three games in eight seeded one-die games, a Hard-vs-Medium two-dice game played legally to the end, and all games stayed plain JSON.
+  - The starter's perft, rules and bot suites pass. On this machine under heavy CPU load, the starter's timed tests (two perft counts, two mate-in-two searches, "medium beats easy") can run out of time. Run alone, perft and mate-in-two pass. The starter's search code is unchanged apart from passing the level to `botChoice`.
+- **Browser (headless Playwright, built app):**
+  - On desktop (1280x860) and phone (390x844, touch), 40 pass-and-play turns rolled, moved and skipped through the UI. The lit pieces matched the movable ones, the log showed `[N]`, `[R] skip` and so on, and there was no horizontal overflow and no console errors.
+  - A full game against the Hard bot (27 human rolls, 94 log entries) ended with the game-over dialog, also with no errors.
+  - A `/dice-chess/` sub-path build references its assets under that path.
 
 ## Known limitations
 

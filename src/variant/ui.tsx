@@ -173,6 +173,17 @@ function DiceTray({ state, actions, play, rolling, botPlayer }: BoardFooterProps
   );
 }
 
+// Ids of the pieces the side to move can move with its roll (cached per state).
+const movableCache = new WeakMap<GameState, Set<string>>();
+function movableIds(state: GameState): Set<string> {
+  let ids = movableCache.get(state);
+  if (!ids) {
+    ids = new Set(engine.legalMoves(state).map((move) => move.pieceId));
+    movableCache.set(state, ids);
+  }
+  return ids;
+}
+
 // The squares of each player's king that the other side attacks right now.
 function kingsInDanger(state: GameState): Square[] {
   const out: Square[] = [];
@@ -187,7 +198,7 @@ export const VARIANT_UI: VariantUi = {
   squareClassName: (_view, square, piece, state) => {
     const classes: string[] = [];
     const dice = state as DiceState;
-    if (state.status.phase === "playing" && piece && piece.player === state.currentPlayer && dice.extra.dice.includes(faceOf(piece.kind))) classes.push("dice-match");
+    if (state.status.phase === "playing" && piece && piece.player === state.currentPlayer && dice.extra.dice.includes(faceOf(piece.kind)) && movableIds(state).has(piece.id)) classes.push("dice-match");
     if (piece?.kind === "king" && state.status.phase === "playing" && kingsInDanger(state).some((king) => king.row === square.row && king.col === square.col)) classes.push("king-danger");
     if (piece && state.status.phase === "won" && state.status.reason === "king-captured") {
       // The piece that took the king.
