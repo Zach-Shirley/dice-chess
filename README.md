@@ -71,6 +71,12 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
   - On desktop (1280x860) and phone (390x844, touch), 40 pass-and-play turns rolled, moved and skipped through the UI. The lit pieces matched the movable ones, the log showed `[N]`, `[R] skip` and so on, and there was no horizontal overflow and no console errors.
   - A full game against the Hard bot (27 human rolls, 94 log entries) ended with the game-over dialog, also with no errors.
   - A `/dice-chess/` sub-path build references its assets under that path.
+- **AI browser tester (Claude Haiku), live GitHub Pages site:** pass, no console errors.
+  - The home screen's One die / Two dice toggle works, and the rules card covers the dice mapping, skips, king capture, castling, promotion, two dice and draws.
+  - One die: the dice animate, land and name the piece, only that kind is lit, and skips show "Turn skipped" and `[Q] skip` in the log.
+  - Two dice: two moves in one turn ("second move"), and a dead die is struck through with "lost the bishop roll".
+  - Vs the Medium bot: it rolled and moved on its own and took a hanging pawn. When the tester left its king attacked by a pawn, the bot captured it as soon as it rolled a pawn, and the "You lose - Black captured the king" dialog appeared.
+- **Not tested:** real phones (emulated only), sound on real speakers, installing the app on iOS.
 
 ## Known limitations
 
