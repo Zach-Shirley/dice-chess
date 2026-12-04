@@ -97,8 +97,8 @@ function DiceTray({ state, actions, play, rolling, botPlayer }: BoardFooterProps
     const onKey = (event: KeyboardEvent) => {
       if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key !== " " && event.key.toLowerCase() !== "r") return;
-      const target = event.target as HTMLElement | null;
-      if (target && (target.closest("button, input, textarea, select, [role=dialog]") || target.isContentEditable)) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.closest("button, input, textarea, select, [role=dialog]") || target.isContentEditable)) return;
       if (!rollRef.current) return;
       event.preventDefault();
       play("roll");
