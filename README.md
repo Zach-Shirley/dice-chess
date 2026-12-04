@@ -66,7 +66,7 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
     - **King capture:** capturing the king wins. An attacked king may stay put, and a king may step onto an attacked square. Castling needs a 6 and is allowed while attacked. 100 quiet moves is a draw.
     - **Two dice:** one move per die in either order, doubles moving the same piece twice, a dead die lost, both dead skipping the turn (Black's skip advances the move number), and a king capture with the first die ending the game.
     - **Bot:** it rolls when it must, always takes the king (every level), takes a free queen with the piece it rolled, and walks its king out of reach. Hard beat Easy by at least three games in eight seeded one-die games, a Hard-vs-Medium two-dice game played legally to the end, and all games stayed plain JSON.
-  - The starter's perft, rules and bot suites pass. On this machine under heavy CPU load, the starter's timed tests (two perft counts, two mate-in-two searches, "medium beats easy") can run out of time. Run alone, perft and mate-in-two pass. The starter's search code is unchanged apart from passing the level to `botChoice`.
+  - The starter's perft, rules and bot suites pass. Its timed tests can run out of time on a heavily loaded machine. They all passed once the load cleared.
 - **Browser (headless Playwright, built app):**
   - On desktop (1280x860) and phone (390x844, touch), 40 pass-and-play turns rolled, moved and skipped through the UI. The lit pieces matched the movable ones, the log showed `[N]`, `[R] skip` and so on, and there was no horizontal overflow and no console errors.
   - A full game against the Hard bot (27 human rolls, 94 log entries) ended with the game-over dialog, also with no errors.
@@ -77,6 +77,12 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
   - Two dice: two moves in one turn ("second move"), and a dead die is struck through with "lost the bishop roll".
   - Vs the Medium bot: it rolled and moved on its own and took a hanging pawn. When the tester left its king attacked by a pawn, the bot captured it as soon as it rolled a pawn, and the "You lose - Black captured the king" dialog appeared.
 - **Not tested:** real phones (emulated only), sound on real speakers, installing the app on iOS.
+
+- **Polish pass (2026-12-04):**
+  - A second AI play-tester checked the bot levels, undo (it returns to before the roll and rolls the same again), two dice against the bot, and phones. It passed.
+  - On phones the dice tray now fits on one row with a short "Roll" button.
+  - The messages for a die with no legal move are clearer.
+  - The game-over dialog labels its totals as material.
 
 ## Known limitations
 

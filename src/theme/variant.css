@@ -177,6 +177,10 @@
   color: var(--warn);
 }
 
+.dice-roll .roll-short {
+  display: none;
+}
+
 .dice-roll {
   min-width: 128px;
   animation: dice-roll-pulse 1.8s ease-in-out infinite;
@@ -271,15 +275,26 @@
 /* ---- Phones ---- */
 @media (max-width: 720px) {
   .dice-tray {
-    grid-template-columns: auto 1fr;
-    gap: 8px 12px;
+    gap: 10px;
     margin: 8px 0 2px;
     padding: 8px 10px;
   }
 
+  .dice-row {
+    gap: 8px;
+  }
+
   .dice-roll {
-    grid-column: 1 / -1;
-    width: 100%;
+    min-width: 0;
+    padding: 0 16px;
+  }
+
+  .dice-roll .roll-long {
+    display: none;
+  }
+
+  .dice-roll .roll-short {
+    display: inline;
   }
 
   .die {

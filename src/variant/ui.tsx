@@ -126,17 +126,17 @@ function DiceTray({ state, actions, play, rolling, botPlayer }: BoardFooterProps
           </span>
         ))}
         {mode === 2 && roll.faces.length - live.length - roll.lost.length > 0 ? " (second move)" : null}
-        {roll.lost.length ? <span className="dice-note"> · {roll.lost.map(faceWord).join(", ")} can't move, lost</span> : null}
+        {roll.lost.length ? <span className="dice-note"> · the {roll.lost.map(faceWord).join(" and ")} die has no legal move</span> : null}
       </>
     );
   } else if (roll && roll.lost.length === roll.faces.length) {
     message = (
       <>
-        {playerName(roll.player)} rolled {roll.faces.map((face) => `a ${faceWord(face)}`).join(" and ")}: nothing can move. <strong>Turn skipped.</strong>
+        {playerName(roll.player)} rolled {roll.faces.map((face) => `a ${faceWord(face)}`).join(" and ")}: no legal move. <strong>Turn skipped.</strong>
       </>
     );
   } else if (roll && roll.lost.length) {
-    message = `${playerName(roll.player)} lost the ${roll.lost.map(faceWord).join(" and ")} roll: no legal move.`;
+    message = `${playerName(roll.player)}'s ${roll.lost.map(faceWord).join(" and ")} die had no legal move, so it was skipped.`;
   } else message = botPlayer === toMove ? `${playerName(toMove)} (bot) is rolling.` : `${playerName(toMove)} to roll.`;
 
   return (
@@ -166,7 +166,8 @@ function DiceTray({ state, actions, play, rolling, botPlayer }: BoardFooterProps
       {rollAction ? (
         <button className="button primary dice-roll" type="button" data-action="roll" data-testid="roll" onClick={() => play("roll")} title="Roll (Space or R)">
           <Dices aria-hidden="true" size={20} />
-          {rollAction.label}
+          <span className="roll-long">{rollAction.label}</span>
+          <span className="roll-short" aria-hidden="true">Roll</span>
         </button>
       ) : null}
     </div>
