@@ -58,7 +58,7 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
 
 ## Verification
 
-- **Automated (`npm test`, 140 tests):**
+- **Automated (`npm test`, 142 tests):**
   - Dice Chess (`tests/dice.test.ts`, 30 tests):
     - **Rolling:** every turn starts with a roll and no move. The roll comes from the seed in the state (the same state gives the same roll, so undo can't re-roll). The die is fair (12,000 rolls, each face within 10% of a sixth). New games get a fresh seed, and the log records the roll.
     - **Moves:** a knight roll offers exactly the four knight moves, a pawn roll all sixteen pawn moves, and promotion offers all four pieces.
@@ -103,9 +103,17 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
     - the key handler ignores key events that don't come from an element;
     - Shift+/ also opens the rules.
 
+## Timed games (clock pass)
+
+- **Chess clocks.** Pick a clock on the home screen: Off, 3+2, 5+3 or 10+5 (minutes each, plus seconds added per turn). The choice is remembered on this device and used for new Pass & Play and bot games.
+- Each player bar shows its side's time. The clock of the side to move runs from the first move, and finishing a turn adds the increment. It pauses while the rules, a dialog or the promotion picker is open. Under 20 seconds it turns red, and under 10 it shows tenths.
+- Running out of time loses the game. Undo, Redo and going back to a move are locked after a timeout. Undo during a game does not refund time.
+- A reload or closing the tab mid-game keeps both clocks.
+- Verified by a headless check of the built app (picker, increment, reload, flag, Off) and `tests/clock.test.ts`.
+
 ## Known limitations
 
-- No online multiplayer, clocks or PGN export.
+- No online multiplayer or PGN export. A timeout always wins for the other side, even when they could not checkmate.
 - Hard looks one full roll ahead; it does not plan several turns of dice.
 - Two-dice mode doesn't force you to use both dice when an ordering would allow it (common house rules differ).
 

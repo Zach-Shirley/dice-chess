@@ -8,6 +8,7 @@ import { BotLevelPicker } from "../ui/BotLevelPicker";
 import { ColorPicker, type ColorChoice } from "../ui/ColorPicker";
 import { RulesDialog, SoundToggle } from "../ui/GameChrome";
 import { Modal } from "../ui/Modal";
+import { TimeControlPicker } from "../ui/clock";
 import { preferredMode, setPreferredMode, type DiceMode } from "../variant/dice";
 
 type HomePageProps = {
@@ -92,6 +93,8 @@ export function HomePage({ onStartLocal, onStartBot, onContinue }: HomePageProps
             Two dice
           </button>
         </div>
+
+        <TimeControlPicker />
 
         <button className="rules-link" type="button" onClick={() => setDialog("rules")}>
           <BookOpen aria-hidden="true" size={18} />
