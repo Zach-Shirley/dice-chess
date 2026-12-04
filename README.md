@@ -58,7 +58,7 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
 
 ## Verification
 
-- **Automated (`npm test`, 134 tests):**
+- **Automated (`npm test`, 140 tests):**
   - Dice Chess (`tests/dice.test.ts`, 30 tests):
     - **Rolling:** every turn starts with a roll and no move. The roll comes from the seed in the state (the same state gives the same roll, so undo can't re-roll). The die is fair (12,000 rolls, each face within 10% of a sixth). New games get a fresh seed, and the log records the roll.
     - **Moves:** a knight roll offers exactly the four knight moves, a pawn roll all sixteen pawn moves, and promotion offers all four pieces.
@@ -83,6 +83,14 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
   - On phones the dice tray now fits on one row with a short "Roll" button.
   - The messages for a die with no legal move are clearer.
   - The game-over dialog labels its totals as material.
+
+- **Polish pass 2 (2026-12-04): move list, undo, rules, sound and animation.**
+  - Earlier moves in the move list are buttons that go back to that position (against a bot, to the start of your turn).
+  - Undo and going back now feed a **Redo** button. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes, and `?` opens the rules.
+  - The rules open automatically the first time a device starts a game.
+  - New sounds for a game starting and for undo. A ring bursts from the square of a capture, the newest move pops into the list, and moves within one turn are spaced apart.
+  - `src/ui/timeline.ts` holds the undo/redo/go-back logic as pure functions, with 6 tests in `tests/timeline.test.ts`.
+  - A headless browser check of the built app passed with no console errors. It covered the first-game rules overlay (shown once only), Ctrl+Z, Ctrl+Y, the Redo button, clicking an earlier move, `?`, and Undo/Redo against the bot.
 
 ## Known limitations
 
