@@ -58,7 +58,7 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
 
 ## Verification
 
-- **Automated (`npm test`, 142 tests):**
+- **Automated (`npm test`, 145 tests):**
   - Dice Chess (`tests/dice.test.ts`, 30 tests):
     - **Rolling:** every turn starts with a roll and no move. The roll comes from the seed in the state (the same state gives the same roll, so undo can't re-roll). The die is fair (12,000 rolls, each face within 10% of a sixth). New games get a fresh seed, and the log records the roll.
     - **Moves:** a knight roll offers exactly the four knight moves, a pawn roll all sixteen pawn moves, and promotion offers all four pieces.
@@ -111,9 +111,17 @@ Copied from the [Foundry chess starter](https://github.com/Zach-Shirley/chess-st
 - A reload or closing the tab mid-game keeps both clocks.
 - Verified by a headless check of the built app (picker, increment, reload, flag, Off) and `tests/clock.test.ts`.
 
+## Hints, records and move export
+
+- **Hint** (lightbulb in the game panel, or the H key): the hard bot's pick for your position. The status box names the move, the piece is outlined and selected, and its target square pulses, so one click plays it. The hint disappears as soon as the position changes. When the best step is a button (such as a roll), the hint names the button and never reveals a random result.
+- **Record against the bots:** the Play a Bot dialog shows your wins, draws and losses against the chosen level, with a Reset. A finished bot game counts once, and the game-over dialog shows the updated record and how many hints you used.
+- **Copy moves** (clipboard button in the game panel, or in the game-over dialog): copies the game as PGN-style text with a header (players, date, time control, result) and numbered moves.
+- Verified by a headless check of the built app (hint, copy, record, game-over note), `tests/extras.test.ts` and a Haiku play-test.
+- Play-test results: two Haiku testers played all five games with hints, copying, records, clocks, undo and Pass & Play. Fixed after their run: a bot game resigned before any move now counts toward the record; pressing H again on the same position no longer counts another hint; the hint stays shut while a dialog is open. A report of the clock running on the wrong side in Dice Chess did not reproduce (40 headless samples through rolls and bot turns).
+
 ## Known limitations
 
-- No online multiplayer or PGN export. A timeout always wins for the other side, even when they could not checkmate.
+- No online multiplayer. Copied moves use this game's own notation, so standard chess apps may not import them. A timeout always wins for the other side, even when they could not checkmate.
 - Hard looks one full roll ahead; it does not plan several turns of dice.
 - Two-dice mode doesn't force you to use both dice when an ordering would allow it (common house rules differ).
 

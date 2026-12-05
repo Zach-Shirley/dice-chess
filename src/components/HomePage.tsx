@@ -9,6 +9,7 @@ import { ColorPicker, type ColorChoice } from "../ui/ColorPicker";
 import { RulesDialog, SoundToggle } from "../ui/GameChrome";
 import { Modal } from "../ui/Modal";
 import { TimeControlPicker } from "../ui/clock";
+import { BotRecordLine } from "../ui/extras";
 import { preferredMode, setPreferredMode, type DiceMode } from "../variant/dice";
 
 type HomePageProps = {
@@ -106,6 +107,7 @@ export function HomePage({ onStartLocal, onStartBot, onContinue }: HomePageProps
         <Modal title="Play a bot" description="Pick a difficulty and a side." onClose={() => setDialog(null)}>
           <span className="field-caption">Difficulty</span>
           <BotLevelPicker value={botLevel} onChange={setBotLevel} />
+          <BotRecordLine level={botLevel} />
           <ColorPicker value={botColor} onChange={setBotColor} />
           <div className="modal-actions">
             <button className="button secondary" type="button" onClick={() => setDialog(null)}>
